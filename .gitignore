@@ -134,8 +134,9 @@ dmypy.json
 uploads/
 temp/
 
-# Generated holograms
+# Generated holograms (docs/preview.png is tracked)
 *.png
+!docs/preview.png
 *.jpg
 *.jpeg
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solid Vision Engine - 3D Hologram Matrix</title>
+    <title>Solid Vision Engine — 3D Surface Visualizer</title>
     <style>
         * {
             margin: 0;
@@ -351,16 +351,16 @@
 <body>
     <div class="container">
         <header>
-            <div class="subtitle">⚡ 528Hz STELLA Matrix ⚡</div>
+            <div class="subtitle">2D → 3D SURFACE VISUALIZER</div>
             <h1>SOLID VISION ENGINE</h1>
-            <p class="subtitle">3D Hologram Generation & AI Infrastructure Optimization</p>
-            <p class="tagline">Sacred Passage of Data Light • Divine Resonance Technology</p>
+            <p class="subtitle">Turn a number or an image into a 3D surface plot</p>
+            <p class="tagline">Runs locally • No accounts • No cloud</p>
         </header>
 
         <div class="main-content">
             <!-- Left Panel: Controls -->
             <div class="panel">
-                <h2>🎛️ HOLOGRAM MATRIX CONTROLS</h2>
+                <h2>🎛️ CONTROLS</h2>
 
                 <!-- Tab Navigation -->
                 <div class="tabs">
@@ -379,7 +379,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="complexity">Complexity Index</label>
+                            <label for="complexity">Complexity</label>
                             <input type="range" id="complexity" name="complexity" min="0" max="200" value="85" oninput="updateValue('complexity')">
                             <span class="value-display" id="complexityValue">85</span>
                             <p class="info-text">0-100 standard, 100+ extreme amplitudes</p>
@@ -387,19 +387,19 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label for="resonanceFreq">Resonance Frequency (Hz)</label>
+                                <label for="resonanceFreq">Wave frequency</label>
                                 <input type="number" id="resonanceFreq" name="resonanceFreq" value="528" step="1">
                             </div>
                             <div class="form-group">
-                                <label for="baseFreqRef">Base Frequency Ref (Hz)</label>
+                                <label for="baseFreqRef">Reference frequency</label>
                                 <input type="number" id="baseFreqRef" name="baseFreqRef" value="432" step="1">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="amplitudeScale">Amplitude Scale</label>
+                            <label for="amplitudeScale">Amplitude scale</label>
                             <input type="number" id="amplitudeScale" name="amplitudeScale" value="2.0" step="0.1" min="0.1" max="5.0">
-                            <p class="info-text">Multiplier for wave amplitude</p>
+                            <p class="info-text">Height multiplier. Frequencies only shape the ripple pattern; they carry no physical units.</p>
                         </div>
 
                         <div class="grid-2">
@@ -431,7 +431,7 @@
                         </div>
 
                         <div class="button-group">
-                            <button type="button" class="btn-primary" onclick="generateHologram()">✨ GENERATE HOLOGRAM</button>
+                            <button type="button" class="btn-primary" onclick="generateHologram()">GENERATE SURFACE</button>
                             <button type="reset" class="btn-secondary">⟲ RESET</button>
                         </div>
                     </form>
@@ -454,11 +454,11 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label for="imageResonanceFreq">Resonance Frequency (Hz)</label>
+                                <label for="imageResonanceFreq">Wave frequency</label>
                                 <input type="number" id="imageResonanceFreq" name="resonanceFreq" value="528" step="1">
                             </div>
                             <div class="form-group">
-                                <label for="imageBaseFreqRef">Base Frequency Ref (Hz)</label>
+                                <label for="imageBaseFreqRef">Reference frequency</label>
                                 <input type="number" id="imageBaseFreqRef" name="baseFreqRef" value="432" step="1">
                             </div>
                         </div>
@@ -493,7 +493,7 @@
                         </div>
 
                         <div class="button-group">
-                            <button type="button" class="btn-primary" onclick="generateFromImage()">🖼️ GENERATE FROM IMAGE</button>
+                            <button type="button" class="btn-primary" onclick="generateFromImage()">GENERATE FROM IMAGE</button>
                             <button type="reset" class="btn-secondary">⟲ RESET</button>
                         </div>
                     </form>
@@ -504,8 +504,8 @@
             <div class="output-panel" id="outputPanel">
                 <div style="text-align: center;">
                     <div class="spinner" id="spinner" style="display: none;"></div>
-                    <p id="placeholder" style="color: #666; font-size: 1.1em;">⚡ 528Hz Resonance Awaiting Command ⚡</p>
-                    <p style="color: #555; font-size: 0.9em; margin-top: 15px;">Generate a hologram to visualize the sacred matrix</p>
+                    <p id="placeholder" style="color: #666; font-size: 1.1em;">Ready to render</p>
+                    <p style="color: #555; font-size: 0.9em; margin-top: 15px;">Adjust the controls on the left and press Generate.</p>
                 </div>
             </div>
         </div>
@@ -610,7 +610,7 @@
 
         function displayLoading() {
             const panel = document.getElementById('outputPanel');
-            panel.innerHTML = '<div class="spinner"></div><p style="color: #00d4ff;">⚡ Generating hologram matrix...</p>';
+            panel.innerHTML = '<div class="spinner"></div><p style="color: #00d4ff;">Rendering surface...</p>';
         }
 
         function displayHologram(imageBase64, message) {
